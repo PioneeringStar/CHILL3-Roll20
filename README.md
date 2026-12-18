@@ -1,2 +1,92 @@
 # CHILL3-Roll20
-Unofficial, macro-driven Roll20 character sheet and companion rules engine for CHILL Third Edition.
+
+**Unofficial character sheet and companion Mod for Chill, Third Edition.**
+
+**Version:** v0.2.0-beta.1 · Public beta · MIT (original project code)
+
+CHILL3-Roll20 provides a game-specific character sheet, native roll buttons,
+a shared token pool and optional Mod-assisted workflows on the Roll20 virtual
+tabletop. It is intended for players and Chill Masters who already have
+access to the third-edition rulebook; it is not a replacement for the game
+or an official Roll20 compendium.
+
+## What is included
+
+- Editable envoy traits, calculated derived traits, skill checks, skill training
+  and specialisation tracking.
+- Character-creation point accounting and validation warnings.
+- General and Specific percentile checks with outcome grading and dynamic scores.
+- Mod-assisted combat, Injury and Trauma, Shock, Resistance and Resolve.
+- Recovery, treatment, Art activation, Willpower and token accounting.
+- Shared Light/Dark token pool and Roll20 turn-tracker integration.
+- Generic tabletop weapon-class profiles, not real-world weapon specifications.
+
+The sheet and Mod use an original simple interface. The executable game logic
+is the same v0.2 beta that was installed and smoke-tested in Roll20; the release
+packaging, documentation and portable build tooling are new.
+
+## Getting started
+
+You will need:
+
+- The *Chill, Third Edition* rulebook.
+- A Roll20 game whose creator has a subscription supporting custom sheets and
+  Mod scripts (currently Pro/Elite as applicable; confirm against the current
+  Roll20 plan). Players do not need individual subscriptions to play in that
+  creator's configured game.
+- A text editor that can open UTF-8 files.
+
+Download or clone the repository, extract it if needed, and follow
+[INSTALL.md](INSTALL.md). There is no need to install Python, Node.js or an
+npm package just to use the supplied Roll20 files.
+
+| Ready-to-paste file | Destination |
+|---|---|
+| `sheet.html` | Custom character sheet: HTML Layout |
+| `sheet.css` | Custom character sheet: CSS Styling |
+| `chill3-mod.js` | Mod Scripts: new script (or replace existing version) |
+
+Read the [usage guide](docs/USAGE.md) for commands and recommended workflows.
+See [known issues](KNOWN_ISSUES.md) before running a live game.
+
+## Development
+
+The project is dependency-free at build and test time; use Python 3.10+
+and Node.js 20+ (tested locally with Python 3.12 and Node.js 24).
+
+```sh
+python build.py
+node --check chill3-mod.js
+node tests.js
+node mod_tests.js
+```
+
+The generated HTML and Mod bundle are checked in so end users can install
+without a build step. Do not edit generated files directly; edit the sources
+and regenerate both. The GitHub Actions workflow checks syntax, regression
+tests and consistency of the generated files. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Status and scope
+
+The standalone rules and mocked Mod tests pass. The v0.2 sheet and Mod were
+also loaded in a real Roll20 campaign, including a successful weapon-profile
+query and character-creation calculation. Full live multiplayer encounters
+have not yet been validated. Complex maneuvers, individual Art effects and
+other GM adjudications are intentionally not fully automated.
+
+This is a **manual-install public beta**, not a submission to the Roll20
+community sheet library or 1-Click Mod library. Roll20 has separate
+requirements for official community sheet submissions; the creation
+accounting module and Mod dependency may need changes before such a
+submission. See [Roll20's sheet submission requirements](https://help.roll20.net/hc/en-us/articles/360037773453-Minimum-Requirements-Best-Practices).
+
+## Licence and acknowledgements
+
+The original project code and documentation are offered under the
+[MIT licence](LICENSE), subject to the [third-party rights notice and
+acknowledgements](NOTICE.md). The underlying game and third-party IP are not
+licensed under MIT. No rulebook, game artwork, official character sheet or
+campaign data is included.
+
+Feedback and reproducible bug reports are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).

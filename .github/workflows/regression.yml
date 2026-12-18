@@ -1,0 +1,35 @@
+name: Regression tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Build deployment bundles
+        run: python build.py
+      - name: Verify committed bundles are current
+        run: git diff --exit-code -- sheet.html chill3-mod.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check engine.js
+          node --check worker.js
+          node --check mod_main.js
+          node --check mod_extended.js
+          node --check chill3-mod.js
+      - name: Run core regression tests
+        run: node tests.js
+      - name: Run mocked Mod integration tests
+        run: node mod_tests.js

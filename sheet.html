@@ -1,0 +1,211 @@
+<div class="sheet-chill3"><header><h1>CHILL <small>Third Edition · Envoy record</small></h1><label>Envoy<input type="text" name="attr_character_name" ></label></header>
+<div class="sheet-grid sheet-two"><label>Player<input type="text" name="attr_player" ></label><label>Profession<input type="text" name="attr_profession" ></label><label>SAVE headquarters<input type="text" name="attr_hq" ></label><label>Unspent character points<input type="number" name="attr_cp_remaining" value="0" readonly ></label><label>Development points<input type="number" name="attr_dp" ></label><label>Drive<input type="text" name="attr_drive" ></label></div>
+<section><h2>Character creation budget</h2><div class="sheet-grid sheet-three"><label>Starting CP<input type="number" name="attr_cp_budget" value="80" ></label><label>Attributes<input type="number" name="attr_cp_attributes" value="0" readonly ></label><label>Skill training<input type="number" name="attr_cp_training" value="0" readonly ></label><label>Specializations<input type="number" name="attr_cp_specialties" value="0" readonly ></label><label>Attunements<input type="number" name="attr_cp_attunement" value="0" readonly ></label><label>Disciplines<input type="number" name="attr_cp_art" value="0" readonly ></label><label>Edges<input type="number" name="attr_cp_edges" value="0" readonly ></label><label>Drawback refund<input type="number" name="attr_cp_drawbacks" value="0" readonly ></label><label>Total spent<input type="number" name="attr_cp_spent" value="0" readonly ></label><label>Validation<input type="text" name="attr_cp_warning" value="" readonly ></label></div><p>Enter 20–80 in multiples of five; creation totals are separate from advancement DP.</p></section>
+<section><h2>Check controls</h2><div class="sheet-grid sheet-three"><label>Check type<select name="attr_check_mode"><option value="specific" selected>Specific / opposed</option><option value="general">General</option></select></label><label>Situational modifier<input type="number" name="attr_modifier" value="0" ></label><div><strong>Live rolls</strong><p>Check = sheet roll. Macro = token-bar / Mod roll.</p></div></div><p>Modifiers change the target, not the dice. Opposed results are compared by the Chill Master.</p></section>
+<section><h2>Attributes</h2><div class="sheet-traitgrid">
+<div class="sheet-tile"><label>Agility · AGL<input type="number" name="attr_agl" value="0" ></label><button type="action" name="act_agl">Check</button><button type="roll" name="roll_agl" value="!chill check @{character_id} agl">Macro</button></div>
+<div class="sheet-tile"><label>Dexterity · DEX<input type="number" name="attr_dex" value="0" ></label><button type="action" name="act_dex">Check</button><button type="roll" name="roll_dex" value="!chill check @{character_id} dex">Macro</button></div>
+<div class="sheet-tile"><label>Focus · FOC<input type="number" name="attr_foc" value="0" ></label><button type="action" name="act_foc">Check</button><button type="roll" name="roll_foc" value="!chill check @{character_id} foc">Macro</button></div>
+<div class="sheet-tile"><label>Perception · PCN<input type="number" name="attr_pcn" value="0" ></label><button type="action" name="act_pcn">Check</button><button type="roll" name="roll_pcn" value="!chill check @{character_id} pcn">Macro</button></div>
+<div class="sheet-tile"><label>Personality · PSY<input type="number" name="attr_psy" value="0" ></label><button type="action" name="act_psy">Check</button><button type="roll" name="roll_psy" value="!chill check @{character_id} psy">Macro</button></div>
+<div class="sheet-tile"><label>Strength · STR<input type="number" name="attr_str" value="0" ></label><button type="action" name="act_str">Check</button><button type="roll" name="roll_str" value="!chill check @{character_id} str">Macro</button></div>
+</div></section><section><h2>Derived traits & condition</h2><div class="sheet-grid sheet-two">
+<div class="sheet-tile"><label>Stamina / current<input type="number" name="attr_sta" ></label><label>Maximum<input type="number" name="attr_sta_max" value="0" readonly ></label><button type="action" name="act_sta">Check</button><button type="roll" name="roll_sta" value="!chill check @{character_id} sta">Macro</button></div>
+<div class="sheet-tile"><label>Willpower / current<input type="number" name="attr_wpr" ></label><label>Maximum<input type="number" name="attr_wpr_max" value="0" readonly ></label><button type="action" name="act_wpr">Check</button><button type="roll" name="roll_wpr" value="!chill check @{character_id} wpr">Macro</button></div>
+<div class="sheet-tile"><label>Reflexes<input type="number" name="attr_ref" value="0" readonly ></label><button type="action" name="act_ref">Check</button><button type="roll" name="roll_ref" value="!chill check @{character_id} ref">Macro</button></div>
+<div class="sheet-tile"><label>Sense the Unknown<input type="number" name="attr_stu" value="0" readonly ></label><button type="roll" name="roll_sense" value="!chill sense @{character_id}">Sense</button><button type="roll" name="roll_stu" value="!chill check @{character_id} stu">Macro</button></div>
+</div><p><button type="action" name="act_restore">Refill STA & WPR to maximum</button> (use at character creation or with CM approval)</p><div class="sheet-grid sheet-two">
+<div class="sheet-tile"><h3>Injury</h3><label>Highest marked rank<select name="attr_injury"><option value="0" selected>None</option><option value="2">Minor</option><option value="3">Serious</option><option value="4">Major</option><option value="5">Critical</option><option value="6">Lethal</option></select></label><label>Penalty magnitude<input type="number" name="attr_injury_penalty" value="0" readonly ></label><label>Incoming rank<select name="attr_injury_incoming"><option value="0" selected>None</option><option value="1">Superficial</option><option value="2">Minor</option><option value="3">Serious</option><option value="4">Major</option><option value="5">Critical</option><option value="6">Lethal</option></select></label><button type="action" name="act_apply_injury">Apply final rank</button><p>Applies pool loss and highest marked rank. Choose final rank after all defenses / adjustments.</p></div>
+<div class="sheet-tile"><h3>Trauma</h3><label>Highest marked rank<select name="attr_trauma"><option value="0" selected>None</option><option value="2">Minor</option><option value="3">Serious</option><option value="4">Major</option><option value="5">Traumatized</option></select></label><label>Penalty magnitude<input type="number" name="attr_trauma_penalty" value="0" readonly ></label><label>Incoming rank<select name="attr_trauma_incoming"><option value="0" selected>None</option><option value="1">Distressed</option><option value="2">Minor</option><option value="3">Serious</option><option value="4">Major</option><option value="5">Traumatized</option></select></label><button type="action" name="act_apply_trauma">Apply final rank</button><p>Applies pool loss and highest marked rank. Choose final rank after all defenses / adjustments.</p></div>
+</div><div class="sheet-grid sheet-two"><label>Initiative · adjusted STA<input type="number" name="attr_initiative" value="0" readonly ></label><label>Condition / stabilization<input type="text" name="attr_status" ></label></div><div class="sheet-actions">
+<div><button type="action" name="act_surprise">Surprise (general)</button><button type="roll" name="roll_surprise" value="!chill check @{character_id} surprise">Macro</button></div>
+<div><button type="action" name="act_reaction">Reaction</button><button type="roll" name="roll_reaction" value="!chill check @{character_id} reaction">Macro</button></div>
+<div><button type="action" name="act_resolve">Resolve</button><button type="roll" name="roll_resolve" value="!chill check @{character_id} resolve">Macro</button></div>
+<div><button type="action" name="act_resistance">Resistance</button><button type="roll" name="roll_resistance" value="!chill check @{character_id} resistance">Macro</button></div>
+</div><div class="sheet-grid sheet-three"><label>Decisive Edge<select name="attr_decisive"><option value="0" selected>None</option><option value="1">+15 initiative</option><option value="2">+30 initiative</option></select></label><label>STA recovery<select name="attr_sta_recovery"><option value="1" selected>Normal</option><option value="2">Tough as Nails</option><option value="0.5">Worse for Wear</option></select></label><label>WPR recovery<select name="attr_wpr_recovery"><option value="1" selected>Normal</option><option value="2">Peace of Mind</option><option value="0.5">Burned Out</option></select></label><label>Improved Healing <input type="checkbox" name="attr_heal_bonus" value="1"></label><label>Shock <input type="checkbox" name="attr_shock" value="1"></label><label>Stabilized <input type="checkbox" name="attr_stabilized" value="1"></label></div><button type="action" name="act_apply_shock">Apply incoming Injury using Shock</button><h3>Recovery & treatment</h3><div class="sheet-actions"><button type="roll" name="roll_transition" value="!chill heal @{character_id} transition">Safe transition</button><button type="roll" name="roll_recovery" value="!chill heal @{character_id} recovery">Recovery period</button><button type="roll" name="roll_firstaid" value="!chill heal @{character_id} firstaid">First aid</button><button type="roll" name="roll_comprehensive" value="!chill heal @{character_id} comprehensive">Comprehensive aid</button><button type="roll" name="roll_counsel" value="!chill heal @{character_id} counsel">Counseling</button><button type="roll" name="roll_scene" value="!chill heal @{character_id} scene">End scene</button><button type="roll" name="roll_exert" value="!chill heal @{character_id} exert">Major injury exertion</button><button type="roll" name="roll_between" value="!chill heal @{character_id} between ?{Elapsed time|1 day to 1 week,1|1 week to 2 months,2|2 to 6 months,3|6 months to 1 year,4}">Between cases</button></div><p>Medical aid and counseling require CM authorization and qualified assistance. Recovery buttons change current pools.</p></section><section><h2>Skills</h2><div class="sheet-skillrow sheet-head"><span>Skill</span><span>Base</span><span>Trained</span><span>Score</span><span>Roll</span></div>
+<div class="sheet-skillrow"><strong>Close Quarters Combat</strong><span>STA</span><select name="attr_cqc_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_cqc" value="0" readonly ><div><button type="action" name="act_cqc">Check</button><button type="roll" name="roll_cqc" value="!chill check @{character_id} cqc">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Communication</strong><span>PSY</span><select name="attr_communication_trained"><option value="0">No</option><option value="1" selected>Yes</option></select><input type="number" name="attr_communication" value="0" readonly ><div><button type="action" name="act_communication">Check</button><button type="roll" name="roll_communication" value="!chill check @{character_id} communication">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Fieldcraft</strong><span>DEX</span><select name="attr_fieldcraft_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_fieldcraft" value="0" readonly ><div><button type="action" name="act_fieldcraft">Check</button><button type="roll" name="roll_fieldcraft" value="!chill check @{character_id} fieldcraft">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Interview</strong><span>WPR</span><select name="attr_interview_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_interview" value="0" readonly ><div><button type="action" name="act_interview">Check</button><button type="roll" name="roll_interview" value="!chill check @{character_id} interview">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Investigation</strong><span>PCN</span><select name="attr_investigation_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_investigation" value="0" readonly ><div><button type="action" name="act_investigation">Check</button><button type="roll" name="roll_investigation" value="!chill check @{character_id} investigation">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Movement</strong><span>AGL</span><select name="attr_movement_trained"><option value="0">No</option><option value="1" selected>Yes</option></select><input type="number" name="attr_movement" value="0" readonly ><div><button type="action" name="act_movement">Check</button><button type="roll" name="roll_movement" value="!chill check @{character_id} movement">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Prowess</strong><span>STR</span><select name="attr_prowess_trained"><option value="0">No</option><option value="1" selected>Yes</option></select><input type="number" name="attr_prowess" value="0" readonly ><div><button type="action" name="act_prowess">Check</button><button type="roll" name="roll_prowess" value="!chill check @{character_id} prowess">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Ranged Weapons</strong><span>REF</span><select name="attr_ranged_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_ranged" value="0" readonly ><div><button type="action" name="act_ranged">Check</button><button type="roll" name="roll_ranged" value="!chill check @{character_id} ranged">Macro</button></div></div>
+<div class="sheet-skillrow"><strong>Research</strong><span>FOC</span><select name="attr_research_trained"><option value="0" selected>No</option><option value="1">Yes</option></select><input type="number" name="attr_research" value="0" readonly ><div><button type="action" name="act_research">Check</button><button type="roll" name="roll_research" value="!chill check @{character_id} research">Macro</button></div></div>
+</section><section><h2>Specializations</h2><fieldset class="repeating_specialty"><div class="sheet-repeat"><label>Name<input type="text" name="attr_title" ></label><label>Skill<select name="attr_skill"><option value="cqc" selected>Close Quarters Combat</option><option value="communication">Communication</option><option value="fieldcraft">Fieldcraft</option><option value="interview">Interview</option><option value="investigation">Investigation</option><option value="movement">Movement</option><option value="prowess">Prowess</option><option value="ranged">Ranged Weapons</option><option value="research">Research</option></select></label><label>Level<select name="attr_level"><option value="1" selected>Beginner</option><option value="2">Expert</option><option value="3">Master</option></select></label><label>Score<input type="number" name="attr_score" value="0" readonly ></label><button type="action" name="act_check">Check</button></div></fieldset></section>
+<section><h2>The Art</h2><div class="sheet-grid sheet-three"><label>Communicative <input type="checkbox" name="attr_attuned_communicative" value="1"></label><button type="roll" name="roll_attune_communicative" value="!chill attune @{character_id} communicative">Use attunement</button><label>Incorporeal <input type="checkbox" name="attr_attuned_incorporeal" value="1"></label><button type="roll" name="roll_attune_incorporeal" value="!chill attune @{character_id} incorporeal">Use attunement</button><label>Kinetic <input type="checkbox" name="attr_attuned_kinetic" value="1"></label><button type="roll" name="roll_attune_kinetic" value="!chill attune @{character_id} kinetic">Use attunement</button><label>Protective <input type="checkbox" name="attr_attuned_protective" value="1"></label><button type="roll" name="roll_attune_protective" value="!chill attune @{character_id} protective">Use attunement</button><label>Restorative <input type="checkbox" name="attr_attuned_restorative" value="1"></label><button type="roll" name="roll_attune_restorative" value="!chill attune @{character_id} restorative">Use attunement</button><label>Sensing <input type="checkbox" name="attr_attuned_sensing" value="1"></label><button type="roll" name="roll_attune_sensing" value="!chill attune @{character_id} sensing">Use attunement</button></div><p>Each activation consumes a light token and calculates WPR loss from the result. Arcane takeaways may substitute via chat. Discipline effects remain subject to CM adjudication.</p><fieldset class="repeating_art"><div class="sheet-grid sheet-three"><label>Discipline<input type="text" name="attr_title" ></label><label>School<select name="attr_school_key"><option value="" selected>Choose school</option><option value="communicative">Communicative</option><option value="incorporeal">Incorporeal</option><option value="kinetic">Kinetic</option><option value="protective">Protective</option><option value="restorative">Restorative</option><option value="sensing">Sensing</option></select></label><label>Level<select name="attr_level"><option value="1" selected>Beginner</option><option value="2">Expert</option><option value="3">Master</option></select></label><label>Calculated score<input type="number" name="attr_target" value="0" readonly ></label><button type="roll" name="roll_activate" value="!chill art @{character_id} @{school_key} @{level} token">Activate</button></div><label>Effects / activation notes<textarea name="attr_notes"></textarea></label></fieldset></section>
+<section><h2>Combat</h2><div class="sheet-grid sheet-three"><label>Weapon profile<select name="attr_weapon_profile"><option value="unarmed">Personal weapon</option><option value="melee">Melee weapon</option><option value="thrown">Thrown weapon</option><option value="pistol" selected>Handgun</option><option value="rifle">Rifle</option><option value="shotgun">Shotgun</option><option value="smg">Submachine gun</option><option value="automatic">Automatic small arms</option><option value="heavy">Heavy automatic weapon</option></select></label><label>Specialization<select name="attr_combat_level"><option value="0" selected>None</option><option value="1">Beginner</option><option value="2">Expert</option><option value="3">Master</option></select></label><label>CM rank adjustment<input type="number" name="attr_combat_rank_adjust" value="0" ></label></div><button type="roll" name="roll_attack" value="!chill attack @{character_id} @{target|character_id} @{weapon_profile} @{combat_level} @{combat_rank_adjust}">Attack target</button><button type="roll" name="roll_defend" value="!chill defend @{character_id} ?{Attack ID} ?{Defense skill|Movement,movement|CQC,cqc|Prowess,prowess|Reflexes,ref} ?{Specialization level|None,0|Beginner,1|Expert,2|Master,3}">Defend</button><button type="roll" name="roll_resist" value="!chill resist @{character_id} ?{Attack ID}">Resist injury</button><button type="roll" name="roll_resolve_rank" value="!chill resolve @{character_id} ?{Trauma rank|Minor,2|Serious,3|Major,4|Traumatized,5}">Resolve trauma</button><button type="roll" name="roll_initiative" value="!chill initiative">Add selected tokens to initiative</button><p>CM sets situational target modifiers and any rank adjustments; attack results await CM confirmation. Select tokens for initiative.</p></section>
+<section><h2>Equipment & weapons</h2><fieldset class="repeating_gear"><div class="sheet-grid sheet-three"><label>Item<input type="text" name="attr_title" ></label><label>Injury rank / protection<input type="text" name="attr_rank" ></label><label>Range / uses<input type="text" name="attr_range" ></label></div><label>Notes<textarea name="attr_notes"></textarea></label></fieldset></section>
+<section><h2>Edges, Drawbacks & takeaways</h2><div class="sheet-grid sheet-two"><label>Legacy edge notes<textarea name="attr_edges"></textarea></label><label>Legacy drawback notes<textarea name="attr_drawbacks"></textarea></label></div><h3>Edges (CP accounting)</h3><fieldset class="repeating_edge"><div class="sheet-grid sheet-two"><label>Edge<input type="text" name="attr_title" ></label><label>Cost<input type="number" name="attr_cp" value="1" ></label></div></fieldset><h3>Drawbacks (CP refund)</h3><fieldset class="repeating_drawback"><div class="sheet-grid sheet-two"><label>Drawback<input type="text" name="attr_title" ></label><label>Refund<input type="number" name="attr_cp" value="1" ></label></div></fieldset><fieldset class="repeating_takeaway"><div class="sheet-grid sheet-three"><label>Takeaway<input type="text" name="attr_title" ></label><label>Type<input type="text" name="attr_kind" ></label><label>Used <input type="checkbox" name="attr_used" value="1"></label></div></fieldset><label>Envoy history<textarea name="attr_history"></textarea></label><label>Case notes / languages<textarea name="attr_notes"></textarea></label></section></div>
+<rolltemplate class="sheet-rolltemplate-chill3"><div class="sheet-card"><h3>{{name}}</h3><div>Roll {{roll}} · Target {{target}}</div>
+{{#rollTotal() computed::grade 0}}<strong>Botch · turn a token</strong>{{/rollTotal() computed::grade 0}}
+{{#rollTotal() computed::grade 1}}<strong>Failure</strong>{{/rollTotal() computed::grade 1}}
+{{#rollTotal() computed::grade 2}}<strong>{{#rollTotal() general 1}}Success{{/rollTotal() general 1}}{{#rollTotal() general 0}}Low Success{{/rollTotal() general 0}}</strong>{{/rollTotal() computed::grade 2}}
+{{#rollTotal() computed::grade 3}}<strong>High Success</strong>{{/rollTotal() computed::grade 3}}
+{{#rollTotal() computed::grade 4}}<strong>Colossal Success · turn a token</strong>{{/rollTotal() computed::grade 4}}
+</div></rolltemplate><script type="text/worker">
+// CHILL 3e rules engine. Original implementation; rule constants centralized.
+const Chill3 = (() => {
+  const ATTR = {agl:'Agility',dex:'Dexterity',foc:'Focus',pcn:'Perception',psy:'Personality',str:'Strength'};
+  const SKILLS = {
+    cqc:['Close Quarters Combat','sta_max',false], communication:['Communication','psy',true],
+    fieldcraft:['Fieldcraft','dex',false], interview:['Interview','wpr_max',false],
+    investigation:['Investigation','pcn',false], movement:['Movement','agl',true],
+    prowess:['Prowess','str',true], ranged:['Ranged Weapons','ref',false], research:['Research','foc',false]
+  };
+  const RANKS = [0,5,10,20,30,50], SPECIALTY = [0,15,30,50], CP = [0,1,2,4];
+  const PHYSICAL=['agl','str','sta','sta_max','cqc','movement','prowess'];
+  const PRECISION=['dex','pcn','ref','fieldcraft','investigation','ranged'];
+  const MENTAL=['foc','psy','wpr','wpr_max','research','communication','interview'];
+  const LABELS={...ATTR,sta:'Stamina',wpr:'Willpower',ref:'Reflexes',stu:'Sense the Unknown',resolve:'Resolve',resistance:'Resistance',surprise:'Surprise',reaction:'Reaction'};
+  Object.keys(SKILLS).forEach(k=>LABELS[k]=SKILLS[k][0]);
+  const number=(v,f=0)=>v!=='' && v!==null && v!==undefined && Number.isFinite(Number(v)) ? Number(v):f;
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  const avg=(a,b)=>Math.ceil((a+b)/2);
+  const rank=(v)=>clamp(Math.floor(number(v)),0,RANKS.length-1);
+  const penalty=(v)=>rank(v)>1 ? RANKS[rank(v)]:0;
+  function derive(a){
+    const d={}; Object.keys(ATTR).forEach(k=>d[k]=number(a[k]));
+    d.sta_max=avg(d.agl,d.str); d.wpr_max=avg(d.foc,d.psy);
+    d.ref=avg(d.dex,d.pcn); d.stu=Math.ceil(d.pcn/(number(a.attuned_sensing)?2:5));
+    d.sta=clamp(number(a.sta,d.sta_max),0,d.sta_max);
+    d.wpr=clamp(number(a.wpr,d.wpr_max),0,d.wpr_max);
+    d.injury_penalty=penalty(a.injury); d.trauma_penalty=penalty(a.trauma);
+    d.initiative=d.sta-(number(a.shock)?0:d.injury_penalty)+number(a.decisive)*15;
+    for(const k of Object.keys(SKILLS)){
+      const [,base,trained]=SKILLS[k];
+      d[k]=number(a[k+'_trained'],trained?1:0) ? d[base]:Math.ceil(d[base]/2);
+    }
+    return d;
+  }
+  function target(a,key,extra=0,level=0,art=false,override){
+    const d=derive(a);
+    key=({resolve:'wpr',resistance:'sta',surprise:'ref',reaction:'ref'})[key]||key;
+    const base=override===undefined ? d[key] : number(override);
+    if(!Number.isFinite(base)) throw Error('Unknown check: '+key);
+    const p=art?0:(number(a.shock)?PRECISION:PHYSICAL).includes(key)?d.injury_penalty:MENTAL.includes(key)?d.trauma_penalty:0;
+    return Math.max(0,base+(SPECIALTY[level]||0)-p+number(extra));
+  }
+  // Rule p.18 omits the exact half boundary; use Low at exactly half (non-doubles).
+  function grade(roll,tn,general=false){
+    if(!Number.isInteger(roll)||roll<1||roll>100) throw Error('Invalid percentile roll');
+    if(roll===100) return general||tn>=100 ? 1:0;
+    const doubles=roll%11===0;
+    if(general) return roll<=tn?2:1;
+    if(roll>tn) return doubles?0:1;
+    if(doubles) return 4;
+    return roll<tn/2?3:2;
+  }
+  const outcomes=['Botch','Failure','Low Success','High Success','Colossal Success'];
+  function outcome(g,general){return general?(g===2?'Success':'Failure'):outcomes[g];}
+  function injuryChange(a,level,kind){
+    const r=clamp(Math.floor(number(level)),0,kind==='injury'?6:5);
+    const field=kind==='injury'?'sta':'wpr', d=derive(a);
+    return {[field]:r===6?0:Math.max(0,d[field]-(RANKS[r]||0)),
+      [kind]:Math.max(clamp(Math.floor(number(a[kind])),0,kind==='injury'?6:5),r===6?6:r<=1?0:r)};
+  }
+  const SCHOOLS={communicative:'psy',incorporeal:'agl',kinetic:'dex',protective:'foc',restorative:'str',sensing:'pcn'};
+  const ART_BONUS=[0,0,15,30], ART_COST=[20,20,10,5,0];
+  const INJURY=['None','Superficial','Minor','Serious','Major','Critical','Lethal'];
+  const TRAUMA=['None','Distressed','Minor','Serious','Major','Traumatized'];
+  // Abstract tabletop profiles; no real-world specifications.
+  const WEAPONS={unarmed:['Personal weapon','cqc',1,false],melee:['Melee weapon','cqc',2,false],thrown:['Thrown weapon','prowess',2,false],pistol:['Handgun','ranged',3,true],rifle:['Rifle','ranged',3,true],shotgun:['Shotgun','ranged',3,true],smg:['Submachine gun','ranged',3,true],automatic:['Automatic small arms','ranged',3,true],heavy:['Heavy automatic weapon','ranged',4,true]};
+  const extraKeys=['shock','decisive','cp_budget','heal_bonus','sta_recovery','wpr_recovery','stabilized','aid_used','trauma_treated','trauma_this_case','sensed_scene',...Object.keys(SCHOOLS).map(k=>'attuned_'+k)];
+  function points(a,specialties=[],arts=[],edges=[],drawbacks=[]){
+    const attribute=Object.keys(ATTR).reduce((n,k)=>n+number(a[k])/5,0);
+    const training=Object.keys(SKILLS).reduce((n,k)=>n+(!SKILLS[k][2]&&number(a[k+'_trained'])?3:0),0);
+    const spec=specialties.reduce((n,r)=>n+(r.title?CP[number(r.level)]||0:0),0);
+    const schools=Object.keys(SCHOOLS).filter(k=>number(a['attuned_'+k])).length;
+    const attunement=schools*(schools+3);
+    const art=arts.reduce((n,r)=>n+(r.title?CP[number(r.level)]||0:0),0);
+    const edge=edges.reduce((n,r)=>n+(r.title?number(r.cp):0),0);
+    const drawback=drawbacks.reduce((n,r)=>n+(r.title?number(r.cp):0),0);
+    const spent=attribute+training+spec+attunement+art+edge;
+    const invalid=Object.keys(ATTR).some(k=>number(a[k])<20||number(a[k])>80||number(a[k])%5!==0);
+    const unattuned=arts.some(r=>r.title&&(!SCHOOLS[r.school_key]||!number(a['attuned_'+r.school_key])));
+    const budget=number(a.cp_budget,80);
+    return {cp_attributes:attribute,cp_training:training,cp_specialties:spec,cp_attunement:attunement,cp_art:art,cp_edges:edge,cp_drawbacks:drawback,cp_spent:spent,cp_remaining:budget+drawback-spent,cp_warning:[invalid?'Check attribute ranges/increments':'',unattuned?'Discipline without attunement':'',budget+drawback-spent<0?'Over budget':''].filter(Boolean).join('; ')||'Within budget'};
+  }
+  function artTarget(a,school,level){if(!SCHOOLS[school]||!CP[level])throw Error('Select a valid school and discipline level.');return Math.max(0,number(a[SCHOOLS[school]])+ART_BONUS[level]+number(a.modifier));}
+  function attackRank(base,g){return g<2?0:clamp(base+g-2,0,6);}
+  function defendRank(base,attack,defense){return defense>=attack?0:Math.max(0,base-Math.max(0,defense-1));}
+  function resistRank(base,g){return clamp(base+1-g,0,6);}
+  function resolveRank(base,g){return g===4?0:clamp(base+1-g,0,5);}
+  function lowerRank(old,levels){return Math.max(0,number(old)-levels)===1?0:Math.max(0,number(old)-levels);}
+  function recovery(a,period){const d=derive(a);if(number(a.injury)===6)throw Error('Lethal Injury must be resolved first.');
+    const amount=k=>Math.ceil((period==='transition'?10:Math.ceil(d[k+'_max']/2))*number(a[k+'_recovery'],1));
+    return {sta:Math.min(d.sta_max,d.sta+amount('sta')),wpr:Math.min(d.wpr_max,d.wpr+amount('wpr'))};
+  }
+  function damage(a,level,kind,shock=false){
+    const out=injuryChange(a,level,kind);
+    if(kind==='injury'&&level>=2){
+      if(level>number(a.injury)){out.aid_used=0;out.stabilized=0;}
+      if(shock&&level<6&&!number(a.shock)){out.shock=1;out.sta=derive(a).sta;}
+    }
+    if(kind==='trauma'&&level>0){out.trauma_this_case=1;out.trauma_treated=0;}
+    return out;
+  }
+  return {ATTR,SKILLS,LABELS,RANKS,SPECIALTY,CP,number,derive,target,grade,outcome,injuryChange,SCHOOLS,ART_BONUS,ART_COST,INJURY,TRAUMA,WEAPONS,extraKeys,points,artTarget,attackRank,defendRank,resistRank,resolveRank,lowerRank,recovery,damage};
+})();
+
+const inputKeys=[...Object.keys(Chill3.ATTR),...Object.keys(Chill3.SKILLS).map(k=>k+'_trained'),'sta','wpr','injury','trauma','chill_initialized',...Chill3.extraKeys];
+const keys=[...inputKeys,'modifier','check_mode','art_target'];
+function recalc(){
+  getAttrs(inputKeys,a=>{
+    const d=Chill3.derive(a);
+    const out={...d,chill_initialized:1};
+    if(!Chill3.number(a.chill_initialized)){
+      out.sta=d.sta_max;out.wpr=d.wpr_max;
+      out.initiative=Chill3.derive({...a,sta:out.sta}).initiative;
+    }
+    setAttrs(out,{silent:true});
+    budgetRecalc(a);
+    getSectionIDs('repeating_specialty',ids=>{
+      const fields=ids.flatMap(id=>['skill','level'].map(k=>'repeating_specialty_'+id+'_'+k));
+      getAttrs(fields,rows=>{
+        const scores={};ids.forEach(id=>{
+          const p='repeating_specialty_'+id+'_';
+          scores[p+'score']=(d[rows[p+'skill']]||0)+(Chill3.SPECIALTY[Chill3.number(rows[p+'level'])]||0);
+        });if(ids.length)setAttrs(scores,{silent:true});
+      });
+    });
+  });
+}
+on('sheet:opened '+inputKeys.filter(k=>k!=='chill_initialized').map(k=>'change:'+k).join(' ')+' change:repeating_specialty:skill change:repeating_specialty:level',recalc);
+function rollCheck(a,key,label,level=0,art=false,override,forcedMode){
+  const general=(forcedMode||a.check_mode)==='general';
+  const target=Chill3.target(a,key,Chill3.number(a.modifier),level,art,override);
+  const name=String(label).replace(/[{}@%\[\]\r\n]/g,' ');
+  startRoll('&{template:chill3} {{name='+name+'}} {{roll=[[1d100]]}} {{target=[['+target+']]}} {{grade=[[0]]}} {{general=[['+(general?1:0)+']]}}',r=>{
+    const g=Chill3.grade(r.results.roll.result,target,general);
+    finishRoll(r.rollId,{grade:g});
+  });
+}
+for(const key of Object.keys(Chill3.LABELS)){
+  on('clicked:'+key,()=>getAttrs(keys,a=>rollCheck(a,key,Chill3.LABELS[key],0,false,undefined,key==='surprise'?'general':['reaction','resolve','resistance'].includes(key)?'specific':undefined)));
+}
+on('clicked:repeating_specialty:check',()=>getAttrs([...keys,'repeating_specialty_skill','repeating_specialty_level','repeating_specialty_title'],a=>rollCheck(a,a.repeating_specialty_skill,a.repeating_specialty_title||Chill3.LABELS[a.repeating_specialty_skill],Chill3.number(a.repeating_specialty_level))));
+
+for(const kind of ['injury','trauma']){
+  on('clicked:apply_'+kind,()=>getAttrs([...keys,kind+'_incoming'],a=>setAttrs(Chill3.damage(a,Chill3.number(a[kind+'_incoming']),kind,false),{},recalc)));
+}
+on('clicked:restore',()=>getAttrs(keys,a=>{const d=Chill3.derive(a);setAttrs({sta:d.sta_max,wpr:d.wpr_max},{},recalc);}));
+
+function rows(section,fields,cb){
+  getSectionIDs('repeating_'+section,ids=>{
+    const names=ids.flatMap(id=>fields.map(k=>'repeating_'+section+'_'+id+'_'+k));
+    if(!names.length){cb([]);return;}
+    getAttrs(names,a=>cb(ids.map(id=>Object.assign({id},...fields.map(k=>({[k]:a['repeating_'+section+'_'+id+'_'+k]}))))));
+  });
+}
+function budgetRecalc(a){
+ rows('specialty',['title','level'],spec=>rows('art',['title','school_key','level'],art=>rows('edge',['title','cp'],edges=>rows('drawback',['title','cp'],drawbacks=>{
+   const out=Chill3.points(a,spec,art,edges,drawbacks);
+   art.forEach(r=>{if(Chill3.SCHOOLS[r.school_key]&&Chill3.CP[Chill3.number(r.level)])out['repeating_art_'+r.id+'_target']=Chill3.artTarget({...a,modifier:0},r.school_key,Chill3.number(r.level));});
+   setAttrs(out,{silent:true});
+ }))));
+}
+on('change:repeating_specialty:title change:repeating_art:title change:repeating_art:school_key change:repeating_art:level change:repeating_edge:title change:repeating_edge:cp change:repeating_drawback:title change:repeating_drawback:cp remove:repeating_specialty remove:repeating_art remove:repeating_edge remove:repeating_drawback',recalc);
+on('clicked:apply_shock',()=>getAttrs([...keys,'injury_incoming'],a=>{if(!Chill3.number(a.shock))setAttrs(Chill3.damage(a,Chill3.number(a.injury_incoming),'injury',true),{},recalc);}));
+
+</script>
