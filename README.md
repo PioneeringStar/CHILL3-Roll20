@@ -10,6 +10,17 @@ tabletop. It is intended for players and Chill Masters who already have
 access to the third-edition rulebook; it is not a replacement for the game
 or an official Roll20 compendium.
 
+## Character sheet preview
+
+The vintage handprint theme, as rendered in Roll20's custom-sheet preview.
+These screenshots show a blank envoy record, with no campaign or player data.
+
+![Vintage CHILL Third Edition envoy record with Gothic lettering, handprint artwork and character details](assets/character-sheet-preview.png)
+
+![Current condition, basic abilities and interactive skill roll buttons](assets/character-sheet-skills.png)
+
+[Download the beta release](https://github.com/PioneeringStar/CHILL3-Roll20/releases/tag/v0.2.0-beta.2) to try the interactive sheet.
+
 ## What is included
 
 - Editable envoy traits, calculated derived traits, skill checks, skill training
