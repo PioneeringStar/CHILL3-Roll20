@@ -32,6 +32,8 @@ rights to the underlying game, its name or marks, rules text, art, setting,
 characters, adventures or other third-party material. Those rights remain
 with their respective owners.
 
+The vintage handprint background is new AI-generated decorative artwork based on the maintainer's visual direction, not a reproduction of an official sheet or logo. The fonts are loaded from Google Fonts, with local serif fallbacks.
+
 Game terminology is used to identify compatibility. The package intentionally
 does not distribute the rulebook, scanned character sheets, official logos,
 illustrations, adventures, pre-generated characters, maps, or a replacement

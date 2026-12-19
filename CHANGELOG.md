@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0-beta.2 — vintage handprint theme
+
+- Paper-style sheet with original burgundy handprint artwork, Gothic lettering and ruled form fields.
+- Reordered everyday checks, current condition and abilities ahead of detailed workflows; added optional descriptive character fields.
+- Kept all existing named controls, roll expressions, worker code and Mod logic unchanged.
+- Updated roll-card colours to match; tested the visual layout in the Roll20 sheet editor.
+
 ## v0.2.0-beta.1 — public release candidate
 
 **Packaging-only revision of the v0.2 runtime.**

@@ -1,28 +1,155 @@
-.sheet-chill3 { font-family: Arial,sans-serif; color:#e8e9e6; background:#20282b; padding:14px; border-radius:5px; box-sizing:border-box; min-width:480px; }
-.sheet-chill3 * { box-sizing:border-box; }
-.sheet-chill3 header { border-bottom:3px solid #b87851; padding:8px 0 12px; }
-.sheet-chill3 h1 { color:#f0e5d5; font-size:30px; margin:0 0 12px; letter-spacing:3px; }
-.sheet-chill3 h1 small { display:block; font-size:12px; color:#c7b9a4; letter-spacing:1px; }
-.sheet-chill3 h2 { font-size:16px; color:#e9c3a1; margin:0 0 9px; border-bottom:1px solid #657174; padding-bottom:5px; }
-.sheet-chill3 h3 { font-size:14px; color:#e9c3a1; }
-.sheet-chill3 section { background:#303b3e; padding:11px; margin-top:10px; border:1px solid #505e60; border-radius:4px; }
-.sheet-chill3 label { display:flex; flex-direction:column; color:#dedfdc; gap:3px; font-size:12px; margin:0; font-weight:normal; }
-.sheet-chill3 input:not([type=checkbox]), .sheet-chill3 select, .sheet-chill3 textarea { background:#f1efe9; color:#182124; width:100%; height:auto; min-height:28px; margin:0; border:1px solid #9ca3a0; border-radius:3px; padding:4px; }
-.sheet-chill3 textarea { min-height:65px; resize:vertical; }
-.sheet-chill3 input[readonly] { background:#d6d9d4; font-weight:bold; }
-.sheet-chill3 .sheet-grid, .sheet-chill3 .sheet-traitgrid, .sheet-chill3 .sheet-repeat { display:grid; gap:8px; align-items:end; }
-.sheet-chill3 .sheet-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.sheet-chill3 .sheet-three, .sheet-chill3 .sheet-traitgrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.sheet-chill3 .sheet-repeat { grid-template-columns:2fr 2fr 1.1fr 0.6fr auto; }
-.sheet-chill3 .sheet-tile { border:1px solid #57666a; padding:7px; border-radius:3px; }
-.sheet-chill3 .sheet-tile label { margin:4px 0; }
-.sheet-chill3 button[type=action], .sheet-chill3 button[type=roll] { background:#d2a47d; color:#1a2529; border:1px solid #ad815f; padding:4px 7px; font-size:11px; font-weight:bold; border-radius:3px; margin:4px 2px 1px 0; }
-.sheet-chill3 button[type=roll] { background:#a8bbba; border-color:#8ca09d; }
-.sheet-chill3 button[type=roll]::before { content:''; }
-.sheet-chill3 .sheet-skillrow { display:grid; grid-template-columns:2fr .5fr .8fr .55fr 1.35fr; gap:6px; align-items:center; padding:3px 0; border-bottom:1px solid #536165; }
-.sheet-chill3 .sheet-head { color:#e9c3a1; font-weight:bold; }
-.sheet-chill3 .sheet-actions { display:flex; flex-wrap:wrap; gap:5px 10px; }
-.sheet-chill3 p { font-size:11px; color:#d1d5d3; margin:5px 0; }
-.sheet-rolltemplate-chill3 .sheet-card { border:1px solid #566165; background:#f0ede6; color:#20282b; padding:8px; }
-.sheet-rolltemplate-chill3 h3 { background:#303b3e; color:#f2dfc9; padding:6px; margin:-8px -8px 6px; font-size:15px; }
-.sheet-rolltemplate-chill3 strong { display:block; margin-top:6px; color:#863b22; }
+@import url('https://fonts.googleapis.com/css?family=IM+Fell+English:400italic|UnifrakturMaguntia&display=swap');
+
+/* Original paper-inspired theme. Form controls and artwork occupy separate layers. */
+.sheet-chill3 {
+  --ink: #221c1b;
+  --muted: #685b56;
+  --paper: #fffefa;
+  --chill-handprint: url('https://raw.githubusercontent.com/PioneeringStar/CHILL3-Roll20/a471f65837ae415a5e3d4a255f902328bee25091/assets/handprint.jpg');
+  --red: #782d38;
+  --line: #a2958d;
+  --rule: #342b29;
+  --handwriting: "IM Fell English", Georgia, "Times New Roman", serif;
+  --body: Georgia, "Times New Roman", serif;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 20px;
+  padding: 24px;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #dfd7ce;
+  font: 14px/1.35 var(--body);
+  box-sizing: border-box;
+}
+.sheet-chill3::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  opacity: .38;
+  background: var(--chill-handprint, none) center top / 100% auto no-repeat;
+}
+.sheet-chill3 * { box-sizing: border-box; }
+.sheet-chill3 > * { min-width: 0; grid-column: 1 / -1; }
+.sheet-chill3 .sheet-masthead {
+  display: grid;
+  grid-template-columns: minmax(160px, .8fr) minmax(0, 1.7fr);
+  gap: 24px;
+  align-items: center;
+  border-bottom: 2px solid var(--rule);
+  padding: 0 0 18px;
+}
+.sheet-chill3 .sheet-brand { text-align: center; }
+.sheet-chill3 h1 {
+  color: #171111;
+  font: normal clamp(58px, 10vw, 103px)/.95 "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+  margin: 0 0 12px;
+  letter-spacing: -.035em;
+  text-shadow: 1px 2px 0 #9b8985;
+}
+.sheet-chill3 .sheet-brand span {
+  display: block;
+  font: italic 19px/1.2 var(--handwriting);
+}
+.sheet-chill3 .sheet-brand span + span { color: var(--red); font-size: 15px; }
+.sheet-chill3 .sheet-identity { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 12px; }
+.sheet-chill3 .sheet-identity label:nth-child(-n+5), .sheet-chill3 .sheet-identity label:last-child { grid-column: 1/-1; display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 2fr); align-items: baseline; }
+.sheet-chill3 h2 {
+  font: italic 24px/1.15 var(--handwriting);
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 0 0 4px;
+  margin: 0 0 10px;
+}
+.sheet-chill3 h3 { font: italic 19px/1.2 var(--handwriting); color: var(--ink); margin: 10px 0 6px; }
+.sheet-chill3 .sheet-section {
+  margin: 0;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+}
+.sheet-chill3 .sheet-pools { grid-column: 1; }
+.sheet-chill3 .sheet-attributes { grid-column: 2; }
+.sheet-chill3 label {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font: italic 16px/1.25 var(--handwriting);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.sheet-chill3 input:not([type=checkbox]), .sheet-chill3 select, .sheet-chill3 textarea {
+  color: var(--ink);
+  background: rgba(255, 254, 250, .78);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 29px;
+  margin: 0;
+  padding: 3px 5px;
+  font: normal 14px/1.3 var(--body);
+  box-shadow: none;
+}
+.sheet-chill3 select { border: 1px solid var(--line); }
+.sheet-chill3 input[type=number] { text-align: center; }
+.sheet-chill3 input[readonly] { color: var(--red); background: rgba(238,229,222,.72); font-weight: bold; }
+.sheet-chill3 textarea { min-height: 76px; resize: vertical; border: 1px solid var(--line); }
+.sheet-chill3 input:focus, .sheet-chill3 select:focus, .sheet-chill3 textarea:focus, .sheet-chill3 button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.sheet-chill3 input[type=checkbox] { accent-color: var(--red); align-self: start; }
+.sheet-chill3 .sheet-grid, .sheet-chill3 .sheet-traitgrid, .sheet-chill3 .sheet-repeat { display: grid; gap: 9px; align-items: end; min-width: 0; }
+.sheet-chill3 .sheet-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sheet-chill3 .sheet-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.sheet-chill3 .sheet-traitgrid { grid-template-columns: 1fr; gap: 4px; }
+.sheet-chill3 .sheet-attributes .sheet-tile { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 4px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.sheet-chill3 .sheet-attributes .sheet-tile label { display: grid; grid-template-columns: minmax(0,1fr) 48px; align-items: center; font-size: 14px; }
+.sheet-chill3 .sheet-pools .sheet-tile { padding: 8px; background: rgba(255,254,250,.65); border: 1px solid var(--line); border-radius: 44% 10% 30% 12% / 8% 20% 10% 15%; }
+.sheet-chill3 .sheet-pools input[type=number] { font-size: 18px; }
+.sheet-chill3 .sheet-tile { min-width: 0; padding: 7px; border: 1px solid var(--line); background: rgba(255,254,250,.42); }
+.sheet-chill3 .sheet-tile label { margin: 3px 0; }
+.sheet-chill3 .sheet-repeat { grid-template-columns: 1.5fr 1.4fr 1fr .65fr auto; }
+.sheet-chill3 button[type=action], .sheet-chill3 button[type=roll] {
+  background: #fffefa;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 4px 7px;
+  min-height: 26px;
+  margin: 3px 2px 1px 0;
+  font: bold 11px/1.2 Arial,sans-serif;
+  white-space: normal;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+}
+.sheet-chill3 button[type=roll] { background: var(--red); color: #fff; border-color: var(--red); }
+.sheet-chill3 button[type=roll]::before { content: ''; }
+.sheet-chill3 button[type=action]:hover, .sheet-chill3 button[type=roll]:hover { background: #eaded6; color: #321d1e; }
+.sheet-chill3 .sheet-skillrow { display: grid; grid-template-columns: minmax(0,2fr) .5fr .85fr .55fr minmax(105px,1.2fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.sheet-chill3 .sheet-skillrow strong { font-weight: normal; }
+.sheet-chill3 .sheet-head { color: var(--ink); font: italic 17px var(--handwriting); border-bottom: 1.5px solid var(--rule); }
+.sheet-chill3 .sheet-actions { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+.sheet-chill3 p { font: 12px/1.4 Arial,sans-serif; color: var(--muted); margin: 7px 0; }
+.sheet-chill3 fieldset { min-width: 0; }
+.sheet-chill3 .repcontainer .repitem { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sheet-chill3 .repcontrol { padding: 5px 0; }
+.sheet-rolltemplate-chill3 .sheet-card { border: 1px solid #342b29; background: #fffefa; color: #221c1b; padding: 8px; }
+.sheet-rolltemplate-chill3 h3 { background: #782d38; color: #fffefa; padding: 6px; margin: -8px -8px 6px; font: italic 18px Georgia,serif; }
+.sheet-rolltemplate-chill3 strong { display: block; margin-top: 6px; color: #782d38; }
+@media (max-width: 560px) {
+  .sheet-chill3 { padding: 12px; gap: 10px; grid-template-columns: minmax(0,1fr); }
+  .sheet-chill3 .sheet-masthead { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .sheet-chill3 .sheet-pools, .sheet-chill3 .sheet-attributes { grid-column: 1; }
+  .sheet-chill3 .sheet-three, .sheet-chill3 .sheet-repeat { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sheet-chill3 .sheet-skillrow { gap: 4px; grid-template-columns: minmax(0,1.6fr) .45fr .75fr .55fr minmax(70px,1fr); }
+}

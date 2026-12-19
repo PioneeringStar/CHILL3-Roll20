@@ -2,7 +2,7 @@
 
 **Unofficial character sheet and companion Mod for Chill, Third Edition.**
 
-**Version:** v0.2.0-beta.1 · Public beta · MIT (original project code)
+**Version:** v0.2.0-beta.2 · Public beta · MIT (original project code)
 
 CHILL3-Roll20 provides a game-specific character sheet, native roll buttons,
 a shared token pool and optional Mod-assisted workflows on the Roll20 virtual
@@ -21,7 +21,7 @@ or an official Roll20 compendium.
 - Shared Light/Dark token pool and Roll20 turn-tracker integration.
 - Generic tabletop weapon-class profiles, not real-world weapon specifications.
 
-The sheet and Mod use an original simple interface. The executable game logic
+The vintage handprint theme is inspired by the maintainer's own paper sheet. It uses original decorative artwork, Gothic lettering and traditional ruled input fields; the Third Edition game controls remain intact. The executable game logic
 is the same v0.2 beta that was installed and smoke-tested in Roll20; the release
 packaging, documentation and portable build tooling are new.
 
@@ -59,6 +59,7 @@ python build.py
 node --check chill3-mod.js
 node tests.js
 node mod_tests.js
+python layout_tests.py
 ```
 
 The generated HTML and Mod bundle are checked in so end users can install
@@ -70,7 +71,7 @@ tests and consistency of the generated files. See [CONTRIBUTING.md](CONTRIBUTING
 
 The standalone rules and mocked Mod tests pass. The v0.2 sheet and Mod were
 also loaded in a real Roll20 campaign, including a successful weapon-profile
-query and character-creation calculation. Full live multiplayer encounters
+query and character-creation calculation. The beta.2 layout has been visually verified in the Roll20 custom sheet editor, and the original controls, worker and Mod logic have been preserved. Full live multiplayer encounters
 have not yet been validated. Complex maneuvers, individual Art effects and
 other GM adjudications are intentionally not fully automated.
 
