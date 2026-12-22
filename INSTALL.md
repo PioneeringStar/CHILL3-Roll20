@@ -42,11 +42,14 @@ The HTML contains the sheet workers and roll template. Do not paste
    The first command should list the generic weapon profiles; the second
    should explain that a pool has not been started (or show existing counts).
 
-Native Check buttons can run without the Mod, but many other features require
-it. Do not install `engine.js`, `mod_extended.js` or `mod_main.js` as
+The visible red ability/skill buttons require the Mod. Specialization checks use the native roller; older native checks are retained but hidden. Do not install `engine.js`, `mod_extended.js` or `mod_main.js` as
 separate Mod scripts. They are build sources, not independent install files.
 
-## 4. First-use smoke test
+## 4. Shared macros (optional, recommended)
+
+Follow the [shared macro setup guide](docs/SHARED_MACROS.md) to install the 23 emoji-abbreviation selected-token checks. The optional installer runs only on an explicit GM command and does not replace existing macros. Manual entry in Collections is also supported. Players choose **In Bar** themselves.
+
+## 5. First-use smoke test
 
 In a disposable test game, create a character with the custom sheet, then
 enter the traits and other choices from the rulebook. Confirm the derived
@@ -65,15 +68,15 @@ Start a token pool only when ready for a new case:
 ```
 
 Replace N with the total number of participants including the CM. The command
-resets pending case results. Test a native check, a Mod check, an initiative
+resets pending case results. Test a native specialization check, a Mod check, an initiative
 calculation and an attack/defense using disposable characters. Review the
 usage guide and known issues before applying results in a real campaign.
 
-## 5. Upgrading from v0.1 or earlier copies
+## 6. Upgrading from v0.1 or earlier copies
 
 Back up first. Replace the three generated files using the above instructions
 and reload. Replace the existing Mod rather than installing a duplicate.
-The v0.2 sheet retains existing attribute names and legacy notes. Existing
+The v0.2 sheet retains existing attribute names and legacy notes. For upgrades from beta.2, the beta.3 gameplay Mod is unchanged; replace HTML/CSS and optionally install shared macros. Previous roll identifiers remain callable as hidden aliases. Existing
 Art records may need the new school and level fields configured; manually
 transfer free-text Edge and Drawback notes into costed rows. Recheck the
 character's creation total and recovery settings after upgrading.

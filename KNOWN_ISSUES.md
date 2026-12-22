@@ -14,6 +14,8 @@ of complete or official implementation of every third-edition rule**.
 | Tokens | Mandatory result flips are manual. Pool start resets pending results; do not restart a case during unresolved combat. |
 | Initiative | The CM must advance turns, manage ties, interruptions and delays, and invoke the round command only once per new round. |
 | Roll20 | Tested against the legacy custom sheet editor with modern sanitisation and Mod sandbox v1.5. Other sandboxes, mobile layouts and future platform changes have not been verified. |
+| Macro bar | Shared macro visibility is campaign-wide, but each player chooses their own In Bar settings. Dragged sheet buttons include a character-name prefix; Roll20 does not provide separate custom hover tooltips. |
+| Macro installer | Optional installer has been tested with local mocks, not live Roll20. Use a disposable game for the first run; the documented manual Collections setup has been verified live. |
 | Testing | Native sheet rendering/checks and selected live Mod outputs were smoke-tested; complete live multiplayer, fully populated characters and full-length campaign play are untested. |
 
 The exact-half threshold for non-double Specific rolls is treated as Low

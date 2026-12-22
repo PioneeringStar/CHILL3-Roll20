@@ -14,8 +14,7 @@ Select the appropriate recovery settings and the Decisive modifier if applicable
 A free-text notes field is not counted in the budget. DP remains a separate
 record rather than a transactional advancement system.
 
-Set the situational modifier before rolling. Use the native Check buttons for
-ordinary rolls and the Mod buttons for workflows needing shared state.
+Set the situational modifier and check type before rolling. Use the named red Mod buttons for ordinary and opposed checks, including token boosts; specialization checks retain a native sheet button. For compact character-independent controls, use the [23 shared macros](SHARED_MACROS.md). Select exactly one represented token you control before using a shared macro.
 
 ## Shared token pool
 

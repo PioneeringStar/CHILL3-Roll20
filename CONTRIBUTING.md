@@ -15,6 +15,10 @@ or a publicly available source rather than uploading or quoting the book.
 | mod_main.js | Command router and token/check handling |
 | mod_extended.js | Combat, healing, Art and turn order |
 | sheet.html, chill3-mod.js | Generated deployment files |
+| macro_catalog.py | Shared macro and sheet button display metadata |
+| macro_install_source.js | Optional setup-only Mod source |
+| shared-macros.json, shared-macros-install.js | Generated macro catalog and installer |
+| macro_install_tests.js | Mocked installer regression tests |
 | tests.js | Deterministic regression tests |
 | mod_tests.js | Mocked Roll20 integration tests |
 
@@ -30,9 +34,11 @@ or a publicly available source rather than uploading or quoting the book.
    node --check chill3-mod.js
    node tests.js
    node mod_tests.js
+   node macro_install_tests.js
+   python layout_tests.py
    ```
 
-5. Verify that the rebuilt HTML and Mod are included in the pull request.
+5. Verify that all rebuilt deployment bundles and the macro manifest are included in the pull request.
 6. If the change affects the Roll20 UI, test in a disposable game and describe
    the observed outcome. Keep account details and live campaign data private.
 7. Open a pull request explaining the change, rule reference and tests.

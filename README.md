@@ -2,7 +2,7 @@
 
 **Unofficial character sheet and companion Mod for Chill, Third Edition.**
 
-**Version:** v0.2.0-beta.2 · Public beta · MIT (original project code)
+**Version:** v0.2.0-beta.3 · Public beta · MIT (original project code)
 
 CHILL3-Roll20 provides a game-specific character sheet, native roll buttons,
 a shared token pool and optional Mod-assisted workflows on the Roll20 virtual
@@ -13,13 +13,13 @@ or an official Roll20 compendium.
 ## Character sheet preview
 
 The vintage handprint theme, as rendered in Roll20's custom-sheet preview.
-These screenshots show a blank envoy record, with no campaign or player data.
+These beta.2 screenshots show a blank envoy record, with no campaign or player data. Beta.3 improves the macro controls and matches their font size to the skill labels.
 
 ![Vintage CHILL Third Edition envoy record with Gothic lettering, handprint artwork and character details](assets/character-sheet-preview.png)
 
 ![Current condition, basic abilities and interactive skill roll buttons](assets/character-sheet-skills.png)
 
-[Download the beta release](https://github.com/PioneeringStar/CHILL3-Roll20/releases/tag/v0.2.0-beta.2) to try the interactive sheet.
+[Download the beta release](https://github.com/PioneeringStar/CHILL3-Roll20/releases/tag/v0.2.0-beta.3) to try the interactive sheet.
 
 ## What is included
 
@@ -27,6 +27,7 @@ These screenshots show a blank envoy record, with no campaign or player data.
   and specialisation tracking.
 - Character-creation point accounting and validation warnings.
 - General and Specific percentile checks with outcome grading and dynamic scores.
+- Named illustrated sheet roll buttons and 23 shared selected-token macros (emoji + abbreviation), with an optional GM-only setup installer.
 - Mod-assisted combat, Injury and Trauma, Shock, Resistance and Resolve.
 - Recovery, treatment, Art activation, Willpower and token accounting.
 - Shared Light/Dark token pool and Roll20 turn-tracker integration.
@@ -56,6 +57,8 @@ npm package just to use the supplied Roll20 files.
 | `sheet.html` | Custom character sheet: HTML Layout |
 | `sheet.css` | Custom character sheet: CSS Styling |
 | `chill3-mod.js` | Mod Scripts: new script (or replace existing version) |
+| `shared-macros-install.js` | Optional separate Mod Script for one-time macro setup |
+| `shared-macros.json` | Portable macro catalog (manual setup reference) |
 
 Read the [usage guide](docs/USAGE.md) for commands and recommended workflows.
 See [known issues](KNOWN_ISSUES.md) before running a live game.
@@ -70,10 +73,13 @@ python build.py
 node --check chill3-mod.js
 node tests.js
 node mod_tests.js
+node macro_install_tests.js
 python layout_tests.py
 ```
 
-The generated HTML and Mod bundle are checked in so end users can install
+The [shared macro guide](docs/SHARED_MACROS.md) includes automatic and manual setup.
+
+The generated HTML, Mod bundle and macro manifest/installer are checked in so end users can install
 without a build step. Do not edit generated files directly; edit the sources
 and regenerate both. The GitHub Actions workflow checks syntax, regression
 tests and consistency of the generated files. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -82,7 +88,7 @@ tests and consistency of the generated files. See [CONTRIBUTING.md](CONTRIBUTING
 
 The standalone rules and mocked Mod tests pass. The v0.2 sheet and Mod were
 also loaded in a real Roll20 campaign, including a successful weapon-profile
-query and character-creation calculation. The beta.2 layout has been visually verified in the Roll20 custom sheet editor, and the original controls, worker and Mod logic have been preserved. Full live multiplayer encounters
+query and character-creation calculation. The beta.2 layout and beta.3 controls have been verified in the live Roll20 tabletop. All 23 shared macros were created manually and persisted across reload; the optional installer has local mocked tests only. The worker and gameplay Mod are unchanged from beta.2. Full live multiplayer encounters
 have not yet been validated. Complex maneuvers, individual Art effects and
 other GM adjudications are intentionally not fully automated.
 

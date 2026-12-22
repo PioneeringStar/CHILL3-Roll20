@@ -21,7 +21,7 @@ jobs:
       - name: Build deployment bundles
         run: python build.py
       - name: Verify committed bundles are current
-        run: git diff --exit-code -- sheet.html chill3-mod.js
+        run: git diff --exit-code -- sheet.html chill3-mod.js shared-macros.json shared-macros-install.js
       - name: Check JavaScript syntax
         run: |
           node --check engine.js
@@ -29,7 +29,12 @@ jobs:
           node --check mod_main.js
           node --check mod_extended.js
           node --check chill3-mod.js
+          node --check shared-macros-install.js
       - name: Run core regression tests
         run: node tests.js
       - name: Run mocked Mod integration tests
         run: node mod_tests.js
+      - name: Run shared macro installer tests
+        run: node macro_install_tests.js
+      - name: Run layout and macro manifest tests
+        run: python layout_tests.py

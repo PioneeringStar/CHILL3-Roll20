@@ -1,14 +1,43 @@
 from pathlib import Path
 from html import escape
 import re
+import json
+from macro_catalog import (CHECKS, COMMAND_NAMES, check_label, check_identifier,
+                           identifier, shared_macros)
 p=Path(__file__).parent
 attributes={'agl':'Agility','dex':'Dexterity','foc':'Focus','pcn':'Perception','psy':'Personality','str':'Strength'}
 skills={'cqc':('Close Quarters Combat','STA',0),'communication':('Communication','PSY',1),'fieldcraft':('Fieldcraft','DEX',0),'interview':('Interview','WPR',0),'investigation':('Investigation','PCN',0),'movement':('Movement','AGL',1),'prowess':('Prowess','STR',1),'ranged':('Ranged Weapons','REF',0),'research':('Research','FOC',0)}
 def inp(k,typ='text',value=None,ro=False,extra=''):
     return f'<input type="{typ}" name="attr_{k}"'+(f' value="{value}"' if value is not None else '')+(' readonly' if ro else '')+f' {extra}>'
-def btn(key,label='Check'):return f'<button type="action" name="act_{key}">{label}</button>'
-def command(name,label,cmd):return f'<button type="roll" name="roll_{name}" value="{escape(cmd,quote=True)}">{label}</button>'
-def macro(key):return f'<button type="roll" name="roll_{key}" value="!chill check @{{character_id}} {key}">Macro</button>'
+def btn(key,label='Check'):
+    css = ' class="sheet-native-duplicate"' if key in CHECKS else ''
+    if key == 'check':
+        label = 'Specialization Check'
+    return f'<button type="action"{css} name="act_{key}">{label}</button>'
+
+def roll_button(name,label,cmd,legacy=False):
+    # Non-BMP emoji are truncated by Roll20's HTML storage unless encoded.
+    encoded_label = ''.join(f'&#x{ord(c):x};' if ord(c) > 0xffff else escape(c)
+                            for c in label)
+    css = ' class="sheet-legacy-roll"' if legacy else ''
+    return f'<button type="roll" name="roll_{name}" value="{escape(cmd,quote=True)}"{css}>{encoded_label}</button>'
+
+def command(name,label,cmd):
+    if name in CHECKS:
+        new_name, visible = check_identifier(name), check_label(name)
+    elif name.startswith('attune_'):
+        school = name.removeprefix('attune_').title()
+        new_name, visible = identifier(f'Use {school} Attunement'), f'Use {school}'
+    else:
+        new_name, visible = identifier(COMMAND_NAMES[name]), label
+    return roll_button(new_name, visible, cmd) + roll_button(name,label,cmd,legacy=True)
+
+def macro(key):
+    cmd = f'!chill check @{{character_id}} {key}'
+    if key == 'stu':
+        # The dedicated Sense command has identical Mod semantics; retain old alias.
+        return roll_button(key,'STU Check',cmd,legacy=True)
+    return command(key, CHECKS[key][3] if len(CHECKS[key]) > 3 else CHECKS[key][0], cmd)
 def select(k,items):return f'<select name="attr_{k}">'+''.join(f'<option value="{v}"'+(' selected' if s else '')+f'>{escape(t)}</option>' for v,t,s in items)+'</select>'
 def field(k,label,typ='text',value=None,ro=False):return f'<label>{label}{inp(k,typ,value,ro)}</label>'
 def text(k,label):return f'<label>{label}<textarea name="attr_{k}"></textarea></label>'
@@ -21,7 +50,7 @@ h=['<div class="sheet-chill3"><div class="sheet-masthead"><div class="sheet-bran
     ''.join(field(k,l) for k,l in identity)+'</div></div>',
 '<div class="sheet-grid sheet-two sheet-points">'+field('cp_remaining','Unspent character points','number',0,True)+field('dp','Development points','number')+'</div>',
  '<section class="sheet-creation"><h2>Character creation budget</h2><div class="sheet-grid sheet-three">'+field('cp_budget','Starting CP','number',80)+''.join(field('cp_'+k,l,'number',0,True) for k,l in [('attributes','Attributes'),('training','Skill training'),('specialties','Specializations'),('attunement','Attunements'),('art','Disciplines'),('edges','Edges'),('drawbacks','Drawback refund'),('spent','Total spent')])+field('cp_warning','Validation','text','',True)+'</div><p>Enter 20–80 in multiples of five; creation totals are separate from advancement DP.</p></section>',
-'<section class="sheet-checks"><h2>Check controls</h2><div class="sheet-grid sheet-three"><label>Check type'+select('check_mode',[('specific','Specific / opposed',True),('general','General',False)])+'</label>'+field('modifier','Situational modifier','number',0)+'<div><strong>Live rolls</strong><p>Check = sheet roll. Macro = token-bar / Mod roll.</p></div></div><p>Modifiers change the target, not the dice. Opposed results are compared by the Chill Master.</p></section>',
+'<section class="sheet-checks"><h2>Check controls</h2><div class="sheet-grid sheet-three"><label>Check type'+select('check_mode',[('specific','Specific / opposed',True),('general','General',False)])+'</label>'+field('modifier','Situational modifier','number',0)+'<div><strong>Live rolls</strong><p>Named red buttons use the Mod and can be dragged to the Macro Quick Bar. Specialization checks use the native roller.</p></div></div><p>Modifiers change the target, not the dice. Opposed results are compared by the Chill Master.</p></section>',
 '<section class="sheet-attributes"><h2>Basic abilities</h2><div class="sheet-traitgrid">']
 for k,l in attributes.items():h.append('<div class="sheet-tile">'+field(k,l+' · '+k.upper(),'number',0)+btn(k)+macro(k)+'</div>')
 h+=['</div></section><section class="sheet-pools"><h2>Current condition</h2><div class="sheet-grid sheet-two">']
@@ -62,3 +91,10 @@ html = html[:first.start()] + ordered + html[last.end():]
 mod_sources = ('engine.js', 'mod_extended.js', 'mod_main.js')
 mod_code = '(function(){\n' + ''.join((p / name).read_text(encoding='utf-8') for name in mod_sources) + '\n})();\n'
 (p/'chill3-mod.js').write_text(mod_code, encoding='utf-8', newline='\n')
+
+# Portable, campaign-independent manifest: install through Roll20 Collections.
+(p/'shared-macros.json').write_text(json.dumps(shared_macros(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+# Optional setup-only Mod; avoid loading it into the gameplay bundle.
+installer = (p/'macro_install_source.js').read_text(encoding='utf-8')
+installer = installer.replace('/*__CATALOG__*/ []', json.dumps(shared_macros(), ensure_ascii=True, indent=2))
+(p/'shared-macros-install.js').write_text('(function(){\n'+installer+'\n})();\n', encoding='utf-8', newline='\n')

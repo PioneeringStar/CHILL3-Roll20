@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-beta.3 — compact shared macros
+
+- Named red roll buttons with relevant icons and descriptive Quick Bar identifiers; previous identifiers remain as hidden aliases.
+- Hide 22 redundant native checks and the duplicate Sense the Unknown macro; retain the distinct specialization check.
+- Match red button text to the 14px skill labels.
+- Add a portable catalog of 23 shared, character-independent emoji-abbreviation checks for Collections, plus optional GM-only installer and manual setup instructions.
+- Installer previews without writes, preserves conflicting names, and is idempotent; local mocked tests cover permissions and repeat installation. The macros themselves were created manually and verified after live Roll20 reload; the installer has not been exercised in live Roll20.
+- Rules engine, worker, gameplay Mod and existing character attributes are unchanged.
+
 ## v0.2.0-beta.2 — vintage handprint theme
 
 - Paper-style sheet with original burgundy handprint artwork, Gothic lettering and ruled form fields.

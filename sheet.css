@@ -132,7 +132,7 @@
   text-shadow: none;
   cursor: pointer;
 }
-.sheet-chill3 button[type=roll] { background: var(--red); color: #fff; border-color: var(--red); }
+.sheet-chill3 button[type=roll] { font-size: 14px !important; background: var(--red); color: #fff; border-color: var(--red); }
 .sheet-chill3 button[type=roll]::before { content: ''; }
 .sheet-chill3 button[type=action]:hover, .sheet-chill3 button[type=roll]:hover { background: #eaded6; color: #321d1e; }
 .sheet-chill3 .sheet-skillrow { display: grid; grid-template-columns: minmax(0,2fr) .5fr .85fr .55fr minmax(105px,1.2fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
@@ -153,3 +153,6 @@
   .sheet-chill3 .sheet-three, .sheet-chill3 .sheet-repeat { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .sheet-chill3 .sheet-skillrow { gap: 4px; grid-template-columns: minmax(0,1.6fr) .45fr .75fr .55fr minmax(70px,1fr); }
 }
+
+/* Keep previous ability names callable while hiding duplicate roll controls. */
+.sheet-chill3 .sheet-legacy-roll, .sheet-chill3 .sheet-native-duplicate { display: none !important; }

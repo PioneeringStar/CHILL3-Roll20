@@ -1,0 +1,163 @@
+[
+  {
+    "name": "❤️-STA",
+    "label": "Stamina",
+    "action": "!chill check selected sta",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🧠-WPR",
+    "label": "Willpower",
+    "action": "!chill check selected wpr",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "⚡-REF",
+    "label": "Reflexes",
+    "action": "!chill check selected ref",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🔮-STU",
+    "label": "Sense the Unknown",
+    "action": "!chill sense selected",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🏃-AGL",
+    "label": "Agility",
+    "action": "!chill check selected agl",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "✋-DEX",
+    "label": "Dexterity",
+    "action": "!chill check selected dex",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🎯-FOC",
+    "label": "Focus",
+    "action": "!chill check selected foc",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "👁️-PCN",
+    "label": "Perception",
+    "action": "!chill check selected pcn",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🗣️-PSY",
+    "label": "Personality",
+    "action": "!chill check selected psy",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "💪-STR",
+    "label": "Strength",
+    "action": "!chill check selected str",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🥊-CQC",
+    "label": "Close Quarters Combat",
+    "action": "!chill check selected cqc",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "💬-COM",
+    "label": "Communication",
+    "action": "!chill check selected communication",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🧭-FLD",
+    "label": "Fieldcraft",
+    "action": "!chill check selected fieldcraft",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🎙️-INT",
+    "label": "Interview",
+    "action": "!chill check selected interview",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🔎-INV",
+    "label": "Investigation",
+    "action": "!chill check selected investigation",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "👣-MOV",
+    "label": "Movement",
+    "action": "!chill check selected movement",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🏋️-PRW",
+    "label": "Prowess",
+    "action": "!chill check selected prowess",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🎯-RNG",
+    "label": "Ranged Weapons",
+    "action": "!chill check selected ranged",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "📚-RSRCH",
+    "label": "Research",
+    "action": "!chill check selected research",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "❗-SUR",
+    "label": "Surprise",
+    "action": "!chill check selected surprise",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "⚡-REA",
+    "label": "Reaction",
+    "action": "!chill check selected reaction",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🛡️-RSV",
+    "label": "Resolve",
+    "action": "!chill check selected resolve",
+    "visible_to": "All Players",
+    "token_action": false
+  },
+  {
+    "name": "🛡️-RST",
+    "label": "Resistance",
+    "action": "!chill check selected resistance",
+    "visible_to": "All Players",
+    "token_action": false
+  }
+]
