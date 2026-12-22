@@ -101,8 +101,23 @@ tests and consistency of the generated files. See [CONTRIBUTING.md](CONTRIBUTING
 
 The standalone rules and mocked Mod tests pass. The v0.2 sheet and Mod were
 also loaded in a real Roll20 campaign, including a successful weapon-profile
-query and character-creation calculation. The beta.2 layout and beta.3 controls have been verified in the live Roll20 tabletop. All 23 shared macros were created manually and persisted across reload; the optional installer has local mocked tests only. The worker and gameplay Mod are unchanged from beta.2. Full live multiplayer encounters
-have not yet been validated. Complex maneuvers, individual Art effects and
+query and character-creation calculation. The beta.2 layout and beta.3 controls have been verified in the live Roll20 tabletop. All 23 shared macros were created manually and persisted across reload. The optional GM-only shared macro installer has also passed local mocked tests and live Roll20 validation using the published beta.3 files in a separate test campaign (22 December 2026).
+
+### Live shared macro installer validation
+
+| Test | Observed result |
+| --- | --- |
+| Preview (`!chill-macros preview`) | 23 missing, zero created |
+| Install (`!chill-macros install`) | All 23 created, zero failures |
+| Repeat install | 23 already present, zero duplicates or failures |
+| Conflicting macro name | One conflict reported; the modified command was preserved |
+| Final preview after restoring the test macro | All 23 present and matching; zero conflicts |
+| Collections visibility | 23 entries with compact emoji/abbreviation names and All Players visibility |
+| Selected-token Strength smoke test | Correctly read Strength 50; roll 39, Low Success |
+
+Player visibility was checked in Collections as GM; a separate non-GM session and full multiplayer encounters have not yet been tested.
+
+The worker and gameplay Mod are unchanged from beta.2. Complex maneuvers, individual Art effects and
 other GM adjudications are intentionally not fully automated.
 
 This is a **manual-install public beta**, not a submission to the Roll20
