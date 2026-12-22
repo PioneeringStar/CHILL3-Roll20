@@ -12,14 +12,27 @@ or an official Roll20 compendium.
 
 ## Character sheet preview
 
-The vintage handprint theme, as rendered in Roll20's custom-sheet preview.
-These beta.2 screenshots show a blank envoy record, with no campaign or player data. Beta.3 improves the macro controls and matches their font size to the skill labels.
+The v0.2.0-beta.3 live Roll20 preview shows a blank envoy record with the original handprint artwork, descriptive icon-labelled macro buttons, and 14px text matching the skill labels. No campaign or player data is shown.
 
-![Vintage CHILL Third Edition envoy record with Gothic lettering, handprint artwork and character details](assets/character-sheet-preview.png)
+![Beta.3 blank CHILL envoy record and check controls](assets/beta3-sheet-preview.jpg)
 
-![Current condition, basic abilities and interactive skill roll buttons](assets/character-sheet-skills.png)
+![Beta.3 current condition and basic abilities with named icon buttons](assets/beta3-abilities.jpg)
 
-[Download the beta release](https://github.com/PioneeringStar/CHILL3-Roll20/releases/tag/v0.2.0-beta.3) to try the interactive sheet.
+![Beta.3 full skills list and native specialization check](assets/beta3-skills.jpg)
+
+### Shared macros in Collections
+
+Select a represented character token, then use any shared check. Players can tick **In Bar** for the compact, character-independent macros they want.
+
+| Shared Collections macros | Remaining shared macros |
+| --- | --- |
+| ![First thirteen shared macro entries in Collections](assets/beta3-shared-macros-1.jpg) | ![Remaining ten shared macro entries and Quick Bar toggle](assets/beta3-shared-macros-2.jpg) |
+
+A selection of shared Quick Bar buttons:
+
+![Compact shared Strength, Communication, Investigation, and Sense the Unknown Quick Bar buttons](assets/beta3-quick-bar.jpg)
+
+[Download the beta release](https://github.com/PioneeringStar/CHILL3-Roll20/releases/tag/v0.2.0-beta.3) · [Shared macro setup guide](docs/SHARED_MACROS.md)
 
 ## What is included
 
